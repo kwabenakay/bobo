@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOBO Collective - Every Dollar Has a Story</title>
+    
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="apple-touch-icon" href="./logo.png">
+  
+  <!-- Google Fonts: Inter, Outfit, Playfair Display, Great Vibes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6.5.1 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ==================== RESET & GLOBAL VARIABLES ==================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #f3ad38;
+      --gold-light: #fcd581;
+      --gold-dark: #c8881d;
+      --pink: #e6007e;
+      --pink-dark: #b30062;
+      --cyan: #00e5cc;
+      --cyan-dark: #00a896;
+      --green: #00ff88;
+      --orange: #f97316;
+      --bg-dark: #000000;
+      --bg-card: #07070b;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(243, 173, 56, 0.28);
+      --text-main: #ffffff;
+      --text-muted: #9e9ea7;
+      --text-sub: #71717a;
+    }
+
+    body {
+      background-color: #000000;
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Multi-color gradient underline bar */
+    .gradient-bar {
+      width: 110px;
+      height: 3px;
+      background: linear-gradient(90deg, #00e5cc 0%, #f3ad38 50%, #e6007e 100%);
+      border-radius: 2px;
+      margin: 10px 0 22px;
+      box-shadow: 0 0 10px rgba(0, 229, 204, 0.3);
+    }
+
+    /* Color text helpers */
+    .gold-text { color: var(--gold); }
+    .pink-text { color: var(--pink); }
+    .cyan-text { color: var(--cyan); }
+    .green-text { color: var(--green); }
+
+    .section-subtitle {
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: #000000;
+    }
+    .btn-gold:hover {
+      background-color: #e59c25;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(243, 173, 56, 0.4);
+    }
+
+    .btn-pink {
+      background-color: var(--pink);
+      color: #ffffff;
+    }
+    .btn-pink:hover {
+      background-color: var(--pink-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(230, 0, 126, 0.4);
+    }
+
+    .btn-cyan-outline {
+      background: transparent;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+    }
+    .btn-cyan-outline:hover {
+      background: rgba(0, 229, 204, 0.1);
+      box-shadow: 0 0 15px rgba(0, 229, 204, 0.3);
+    }
+
+    .btn-gold-outline {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+    .btn-gold-outline:hover {
+      background: rgba(243, 173, 56, 0.1);
+      box-shadow: 0 0 15px rgba(243, 173, 56, 0.25);
+    }
+
+    /* ==================== NAVIGATION HEADER ==================== */
+    header {
+      padding: 18px 0;
+      background-color: rgba(0, 0, 0, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-badge-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(243, 173, 56, 0.35));
+      transition: transform 0.3s ease;
+    }
+
+    .logo-badge-img:hover {
+      transform: rotate(6deg) scale(1.04);
+    }
+
+    .logo-text-group {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .logo-title {
+      font-size: 1.7rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--gold);
+      line-height: 0.95;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .logo-collective {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 4.5px;
+      color: var(--gold);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .logo-tagline {
+      font-size: 0.62rem;
+      color: #ffffff;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .logo-tagline-dash {
+      display: inline-block;
+      width: 14px;
+      height: 1.5px;
+      background: var(--pink);
+      border-radius: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #ffffff;
+      transition: all 0.25s ease;
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-links a.active {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 3px;
+      background: var(--pink);
+      border-radius: 4px;
+      box-shadow: 0 0 12px 3px rgba(230, 0, 126, 0.85);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    /* ==================== FIXED SOCIAL BAR (RIGHT) ==================== */
+    .social-float {
+      position: fixed;
+      right: 24px;
+      top: 38%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 99;
+    }
+
+    .social-float a {
+      color: var(--gold);
+      font-size: 1.5rem;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .social-float a:hover {
+      color: #ffffff;
+      transform: scale(1.2);
+      filter: drop-shadow(0 0 10px rgba(243, 173, 56, 0.8));
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    .hero {
+      padding: 45px 0 60px;
+      position: relative;
+      background: #000000;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-family: 'Inter', sans-serif;
+      font-size: 4.3rem;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin-bottom: 22px;
+    }
+
+    .hero-title-underline {
+      position: relative;
+      display: inline-block;
+      color: var(--gold);
+    }
+
+    .hero-title-underline::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #00e5cc 0%, #f3ad38 45%, #e6007e 85%);
+      border-radius: 2px;
+      box-shadow: 0 0 12px rgba(0, 229, 204, 0.6);
+    }
+
+    .hero-content p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin-bottom: 34px;
+      max-width: 480px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* Hero Right Graphic Container */
+    .hero-graphic-container {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-main-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* Floating QR Badge Overlay */
+    .qr-badge-float {
+      position: absolute;
+      top: 25%;
+      right: 25%;
+      background: #000000;
+      border: 1.5px solid var(--cyan);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 22px rgba(0, 229, 204, 0.45);
+      z-index: 10;
+    }
+
+    .qr-badge-header {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: var(--cyan);
+      letter-spacing: 1.2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      text-transform: uppercase;
+    }
+
+    .qr-badge-header i {
+      font-size: 0.75rem;
+    }
+
+    .qr-code-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 4px;
+      background: #ffffff;
+      padding: 3px;
+    }
+
+    .qr-badge-text {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    /* ==================== VALUE PROPS STRIP ==================== */
+    .value-props-strip {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 20px 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .prop-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 16px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .prop-card:last-child {
+      border-right: none;
+    }
+
+    .prop-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .icon-gold {
+      background: rgba(243, 173, 56, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(243, 173, 56, 0.35);
+      box-shadow: 0 0 12px rgba(243, 173, 56, 0.2);
+    }
+
+    .icon-cyan {
+      background: rgba(0, 229, 204, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 204, 0.35);
+      box-shadow: 0 0 12px rgba(0, 229, 204, 0.2);
+    }
+
+    .icon-pink {
+      background: rgba(230, 0, 126, 0.12);
+      color: var(--pink);
+      border: 1px solid rgba(230, 0, 126, 0.35);
+      box-shadow: 0 0 12px rgba(230, 0, 126, 0.2);
+    }
+
+    .icon-orange {
+      background: rgba(249, 115, 22, 0.12);
+      color: var(--orange);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.2);
+    }
+
+    .prop-content h4 {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .prop-content.gold-prop h4 { color: var(--gold); }
+    .prop-content.cyan-prop h4 { color: var(--cyan); }
+    .prop-content.pink-prop h4 { color: var(--pink); }
+    .prop-content.orange-prop h4 { color: var(--orange); }
+
+    .prop-content p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* ==================== PRODUCT JOURNEY SECTION ==================== */
+    .journey-section {
+      padding: 70px 0 75px;
+      background: #000000;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .journey-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 50px;
+    }
+
+    .journey-header-right {
+      max-width: 440px;
+    }
+
+    .journey-header-right p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    /* Stepper Timeline */
+    .journey-timeline {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      position: relative;
+      margin-bottom: 55px;
+    }
+
+    .journey-timeline::before {
+      content: '';
+      position: absolute;
+      top: 72px;
+      left: 7%;
+      right: 7%;
+      height: 1.5px;
+      background: rgba(243, 173, 56, 0.4);
+      z-index: 1;
+    }
+
+    .step-item {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .step-item:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      top: 60px;
+      right: -13px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #08080c;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.65rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      box-shadow: 0 0 10px rgba(243, 173, 56, 0.4);
+    }
+
+    .step-top-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      background: #08080c;
+    }
+
+    .step-img-wrapper {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      margin-bottom: 12px;
+      position: relative;
+      padding: 3px;
+      background: #08080c;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 18px rgba(243, 173, 56, 0.3);
+    }
+
+    .step-img-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #121218;
+    }
+
+    .step-img-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .step-icon-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #08080c;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      margin-top: -18px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 0 10px rgba(243, 173, 56, 0.3);
+    }
+
+    .step-item h5 {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .step-item p {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Blockchain Data Bar */
+    .blockchain-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 22px 18px;
+    }
+
+    .bc-col {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 0 16px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bc-col:last-child {
+      border-right: none;
+    }
+
+    .bc-icon {
+      font-size: 1.8rem;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .bc-meta label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .bc-meta p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .bc-meta .bc-code {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--green);
+      font-family: monospace;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .bc-meta a.bc-link {
+      font-size: 0.72rem;
+      color: #a1a1aa;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+
+    .bc-meta a.bc-link:hover {
+      color: var(--gold);
+    }
+
+    /* ==================== STATS & TRUST SCORE COMBINED SECTION ==================== */
+    .trust-stats-section {
+      padding: 70px 0;
+      background: #000000;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .trust-stats-main-grid {
+      display: grid;
+      grid-template-columns: 0.82fr 1.38fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    /* Left Side: Stats 4-Column Row / Grid */
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding-right: 20px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 4px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-card:last-child {
+      border-right: none;
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(243, 173, 56, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      box-shadow: 0 0 15px rgba(243, 173, 56, 0.2);
+    }
+
+    .stat-number {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      font-family: 'Outfit', sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .stat-number.stat-generations {
+      font-size: 1.55rem;
+      margin-top: 4px;
+    }
+
+    .stat-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* Right Side: Trust Score Area */
+    .trust-right-block {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .trust-top-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.85fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .trust-intro-header {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .trust-intro-header p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .score-gauge-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .gauge-circle {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 173, 56, 0.1) 0%, rgba(0, 0, 0, 0.7) 80%);
+      border: 8px solid transparent;
+      border-top-color: var(--green);
+      border-right-color: var(--green);
+      border-bottom-color: var(--gold);
+      border-left-color: var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(0, 255, 136, 0.25), 0 0 20px rgba(243, 173, 56, 0.25);
+      position: relative;
+    }
+
+    .gauge-circle::before {
+      content: 'TRUST SCORE';
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .gauge-score {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .gauge-tag {
+      color: var(--green);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      margin-top: 4px;
+    }
+
+    .ribbon-badge {
+      position: absolute;
+      bottom: -16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f3ad38 0%, #a66f14 100%);
+      border: 2px solid #08080c;
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 15px rgba(243, 173, 56, 0.4);
+      z-index: 5;
+    }
+
+    .trust-breakdown-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .breakdown-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #09090f;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .breakdown-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .breakdown-left-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    .breakdown-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .breakdown-value {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--green);
+      font-family: monospace;
+    }
+
+    /* Trust Engine Footer Box (4 columns) */
+    .trust-engine-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 18px 14px;
+    }
+
+    .te-col {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 0 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .te-col:last-child {
+      border-right: none;
+    }
+
+    .te-icon {
+      font-size: 1.6rem;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .te-meta label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .te-meta p {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }    /* ==================== FOUNDER SECTION ==================== */
+    .founder-section {
+      padding: 80px 0;
+      background: #000000;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .founder-card-wrapper {
+      background: #040406;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 45px 40px 45px 30px;
+      display: grid;
+      grid-template-columns: 320px 1fr 360px;
+      gap: 35px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+    }
+
+    .founder-portrait {
+      width: 100%;
+      height: 420px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Circular Logo Seal Watermark behind Jetty */
+    .founder-seal-bg {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      top: 50%;
+      left: 30%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.28;
+      filter: drop-shadow(0 0 20px rgba(243, 173, 56, 0.3));
+    }
+
+    .jetty-img {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.9));
+    }
+
+    .founder-info {
+      position: relative;
+      z-index: 2;
+      padding-right: 35px;
+      border-right: 1px solid rgba(243, 173, 56, 0.25);
+    }
+
+    .founder-info h3 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-top: 6px;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .founder-info p.founder-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 22px;
+      max-width: 440px;
+    }
+
+    .founder-quote-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border-left: 2px solid var(--pink);
+      padding-left: 12px;
+      margin-bottom: 22px;
+    }
+
+    .quote-mark {
+      font-size: 2.2rem;
+      color: var(--pink);
+      line-height: 0.8;
+      font-family: sans-serif;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: #ffffff;
+      line-height: 1.45;
+    }
+
+    .founder-signature {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 24px;
+      margin-left: 24px;
+    }
+
+    .sig-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      color: var(--gold);
+      line-height: 0.9;
+    }
+
+    .sig-title {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .founder-side-cards {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-left: 10px;
+    }
+
+    .side-pill-card-wrapper {
+      position: relative;
+    }
+
+    .side-pill-card {
+      background: transparent;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding-bottom: 18px;
+    }
+
+    .side-card-divider-gold {
+      height: 1px;
+      background: radial-gradient(circle, rgba(243, 173, 56, 0.4) 0%, rgba(243, 173, 56, 0) 80%);
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .side-card-divider-pink {
+      height: 1px;
+      background: radial-gradient(circle, rgba(230, 0, 126, 0.4) 0%, rgba(230, 0, 126, 0) 80%);
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .side-card-divider-cyan {
+      height: 1px;
+      background: radial-gradient(circle, rgba(0, 229, 204, 0.4) 0%, rgba(0, 229, 204, 0) 80%);
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .side-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 12px;
+      flex-shrink: 0;
+      background: #08080d;
+    }
+
+    .side-card-icon.icon-gold {
+      border: 1px solid rgba(243, 173, 56, 0.5);
+      color: var(--gold);
+      box-shadow: 0 0 20px rgba(243, 173, 56, 0.15);
+    }
+
+    .side-card-icon.icon-pink {
+      border: 1px solid rgba(230, 0, 126, 0.5);
+      color: var(--pink);
+      box-shadow: 0 0 20px rgba(230, 0, 126, 0.15);
+    }
+
+    .side-card-icon.icon-cyan {
+      border: 1px solid rgba(0, 229, 204, 0.5);
+      color: var(--cyan);
+      box-shadow: 0 0 20px rgba(0, 229, 204, 0.15);
+    }
+
+    .side-card-text h5 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .gold-text-title h5 { color: var(--gold); }
+    .pink-text-title h5 { color: var(--pink); }
+    .cyan-text-title h5 { color: var(--cyan); }
+
+    .side-card-text p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    } 
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      background-color: #000000;
+      padding: 65px 0 30px;
+      border-top: 1px solid rgba(243, 173, 56, 0.35);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2.2fr 1.05fr 1.1fr 1.05fr 1fr 1.9fr;
+      gap: 25px;
+      margin-bottom: 50px;
+      align-items: start;
+    }
+
+    .footer-col-brand p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 18px 0 20px;
+      max-width: 260px;
+      line-height: 1.5;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      background: transparent;
+      text-decoration: none;
+    }
+
+    .footer-socials a i {
+      color: var(--gold);
+      transition: color 0.2s;
+    }
+
+    .footer-socials a:hover {
+      background: var(--gold);
+      box-shadow: 0 0 15px rgba(243, 173, 56, 0.4);
+    }
+
+    .footer-socials a:hover i {
+      color: #000000;
+    }
+
+    .footer-col {
+      padding-right: 15px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-col.newsletter-box {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .footer-col h5 {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul li a {
+      color: #ffffff;
+      font-size: 0.82rem;
+      transition: color 0.2s;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--gold);
+    }
+
+    .newsletter-box p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      background: #08080d;
+      border: 1px solid rgba(243, 173, 56, 0.35);
+      padding: 11px 14px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .newsletter-form input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 10px rgba(243, 173, 56, 0.2);
+    }
+
+    .newsletter-form button {
+      background: var(--gold);
+      color: #000000;
+      border: none;
+      border-radius: 8px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .newsletter-form button:hover {
+      background: #ffc107;
+      transform: scale(1.04);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+      color: #a1a1aa;
+    }
+
+    .footer-bottom-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-bottom-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(243, 173, 56, 0.4);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .hero-grid, .trust-stats-main-grid, .founder-card-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        border-right: none;
+        padding-right: 0;
+        margin-bottom: 30px;
+      }
+      .value-props-strip, .blockchain-bar, .trust-engine-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .journey-timeline {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .value-props-strip, .stats-container, .blockchain-bar, .trust-engine-bar, .journey-timeline {
+        grid-template-columns: 1fr;
+      }
+      .hero-content h1 {
+        font-size: 2.6rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING SOCIAL BAR (RIGHT) -->
+  <div class="social-float">
+    <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" title="Discord"><i class="fab fa-discord"></i></a>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header>
+    <div class="container nav-wrapper">
+      <div class="brand-logo">
+        <img src="./logo.png" alt="BOBO Collective Logo" class="logo-badge-img">
+        <div class="logo-text-group">
+          <div class="logo-title">BOBO</div>
+          <div class="logo-collective">COLLECTIVE</div>
+          <div class="logo-tagline">
+            <span class="logo-tagline-dash"></span>
+            A Different Kind of Table
+            <span class="logo-tagline-dash"></span>
+          </div>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">How it Works</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#" class="btn btn-pink">GET VERIFIED</a>
+        <a href="#" class="btn btn-gold">EXPLORE BOBO &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <h1>Every Dollar<br><span class="hero-title-underline">Has a Story.</span></h1>
+          <p>BOBO verifies Black-owned businesses through blockchain, creating a trusted marketplace where consumers, retailers, and suppliers can buy with confidence.</p>
+          
+          <div class="hero-btns">
+            <a href="#" class="btn btn-gold">EXPLORE BOBO &rarr;</a>
+            <a href="#" class="btn btn-cyan-outline">GET VERIFIED &rarr;</a>
+          </div>
+        </div>
+
+        <div class="hero-graphic-container">
+          <img src="./header_image.png" alt="BOBO Products & Blockchain Ecosystem" class="hero-main-img">
+          
+          <!-- Floating QR Badge Overlay -->
+          <div class="qr-badge-float">
+            <div class="qr-badge-header">
+              <i class="fas fa-circle-check"></i> BOBO VERIFIED
+            </div>
+            <div class="qr-badge-text">Scan to View<br>Product Journey</div>
+            <svg class="qr-code-img" viewBox="0 0 100 100" fill="#000000" xmlns="http://www.w3.org/2000/svg">
+              <rect width="100" height="100" fill="#ffffff" rx="4"/>
+              <rect x="10" y="10" width="28" height="28" fill="#000000"/>
+              <rect x="14" y="14" width="20" height="20" fill="#ffffff"/>
+              <rect x="18" y="18" width="12" height="12" fill="#000000"/>
+              <rect x="62" y="10" width="28" height="28" fill="#000000"/>
+              <rect x="66" y="14" width="20" height="20" fill="#ffffff"/>
+              <rect x="70" y="18" width="12" height="12" fill="#000000"/>
+              <rect x="10" y="62" width="28" height="28" fill="#000000"/>
+              <rect x="14" y="66" width="20" height="20" fill="#ffffff"/>
+              <rect x="18" y="70" width="12" height="12" fill="#000000"/>
+              <rect x="42" y="10" width="6" height="6"/>
+              <rect x="52" y="10" width="6" height="6"/>
+              <rect x="47" y="18" width="6" height="6"/>
+              <rect x="42" y="26" width="6" height="6"/>
+              <rect x="52" y="26" width="6" height="6"/>
+              <rect x="10" y="44" width="6" height="6"/>
+              <rect x="20" y="44" width="6" height="6"/>
+              <rect x="30" y="44" width="6" height="6"/>
+              <rect x="44" y="44" width="6" height="6"/>
+              <rect x="54" y="44" width="6" height="6"/>
+              <rect x="64" y="44" width="6" height="6"/>
+              <rect x="74" y="44" width="6" height="6"/>
+              <rect x="84" y="44" width="6" height="6"/>
+              <rect x="47" y="52" width="6" height="6"/>
+              <rect x="57" y="52" width="6" height="6"/>
+              <rect x="67" y="52" width="6" height="6"/>
+              <rect x="84" y="52" width="6" height="6"/>
+              <rect x="44" y="62" width="6" height="6"/>
+              <rect x="54" y="62" width="6" height="6"/>
+              <rect x="74" y="62" width="6" height="6"/>
+              <rect x="84" y="62" width="6" height="6"/>
+              <rect x="44" y="72" width="6" height="6"/>
+              <rect x="57" y="72" width="6" height="6"/>
+              <rect x="67" y="72" width="6" height="6"/>
+              <rect x="77" y="72" width="6" height="6"/>
+              <rect x="47" y="82" width="6" height="6"/>
+              <rect x="54" y="82" width="6" height="6"/>
+              <rect x="74" y="82" width="6" height="6"/>
+              <rect x="84" y="82" width="6" height="6"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- VALUE PROPS STRIP -->
+      <div class="value-props-strip">
+        <div class="prop-card">
+          <div class="prop-icon-box icon-gold">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          </div>
+          <div class="prop-content gold-prop">
+            <h4>VERIFIED OWNERSHIP</h4>
+            <p>Authentic Black-owned businesses you can trust.</p>
+          </div>
+        </div>
+
+        <div class="prop-card">
+          <div class="prop-icon-box icon-cyan">
+            <i class="fas fa-cube"></i>
+          </div>
+          <div class="prop-content cyan-prop">
+            <h4>BLOCKCHAIN CERTIFIED</h4>
+            <p>Tamper-proof verification on the blockchain.</p>
+          </div>
+        </div>
+
+        <div class="prop-card">
+          <div class="prop-icon-box icon-pink">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          <div class="prop-content pink-prop">
+            <h4>PRODUCT PROVENANCE</h4>
+            <p>See the journey from source to purchase.</p>
+          </div>
+        </div>
+
+        <div class="prop-card">
+          <div class="prop-icon-box icon-orange">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="prop-content orange-prop">
+            <h4>COMMUNITY IMPACT</h4>
+            <p>Your purchases power our collective future.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT JOURNEY SECTION -->
+  <section class="journey-section">
+    <div class="container">
+      <div class="journey-header">
+        <div>
+          <div class="section-subtitle">PRODUCT JOURNEY</div>
+          <h2 class="section-title">See Every Step.<br>From <span class="gold-text">Start to Impact.</span></h2>
+          <div class="gradient-bar"></div>
+        </div>
+        <div class="journey-header-right">
+          <p>Transparency builds trust. Scan the QR code and see the complete journey of your product on the blockchain.</p>
+          <a href="#" class="btn btn-gold-outline">TRY A DEMO SCAN &rarr;</a>
+        </div>
+      </div>
+
+      <!-- STEPPER TIMELINE -->
+      <div class="journey-timeline">
+        <div class="step-item">
+          <div class="step-top-num">01</div>
+          <div class="step-img-wrapper">
+            <div class="step-img-inner">
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=200&q=80" alt="Farm / Source">
+            </div>
+          </div>
+          <div class="step-icon-badge">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <h5>FARM / SOURCE</h5>
+          <p>Sourced from trusted Black-owned farms and suppliers.</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-top-num">02</div>
+          <div class="step-img-wrapper">
+            <div class="step-img-inner">
+              <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=200&q=80" alt="Manufactured">
+            </div>
+          </div>
+          <div class="step-icon-badge">
+            <i class="fas fa-gear"></i>
+          </div>
+          <h5>MANUFACTURED</h5>
+          <p>Produced with quality and care by verified Black-owned manufacturers.</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-top-num">03</div>
+          <div class="step-img-wrapper">
+            <div class="step-img-inner">
+              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=200&q=80" alt="Distributor">
+            </div>
+          </div>
+          <div class="step-icon-badge">
+            <i class="fas fa-box"></i>
+          </div>
+          <h5>DISTRIBUTOR</h5>
+          <p>Moved through verified logistics partners with complete traceability.</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-top-num">04</div>
+          <div class="step-img-wrapper">
+            <div class="step-img-inner">
+              <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=200&q=80" alt="Retail">
+            </div>
+          </div>
+          <div class="step-icon-badge">
+            <i class="fas fa-shopping-bag"></i>
+          </div>
+          <h5>RETAIL</h5>
+          <p>Delivered to verified retailers ready to bring value to you.</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-top-num">05</div>
+          <div class="step-img-wrapper">
+            <div class="step-img-inner">
+              <img src="https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?auto=format&fit=crop&w=200&q=80" alt="Purchase">
+            </div>
+          </div>
+          <div class="step-icon-badge">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <h5>PURCHASE</h5>
+          <p>You scan. You know. You support with confidence.</p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-top-num">06</div>
+          <div class="step-img-wrapper">
+            <div class="step-img-inner">
+              <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=200&q=80" alt="Community Impact">
+            </div>
+          </div>
+          <div class="step-icon-badge">
+            <i class="fas fa-users"></i>
+          </div>
+          <h5>COMMUNITY IMPACT</h5>
+          <p>Your support fuels stronger communities and a thriving Black economy.</p>
+        </div>
+      </div>
+
+      <!-- BLOCKCHAIN DATA BAR -->
+      <div class="blockchain-bar">
+        <div class="bc-col">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bc-icon"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <div class="bc-meta">
+            <label>VERIFIED ON BLOCKCHAIN</label>
+            <p>Every step of this product's journey is recorded on the blockchain for transparency, traceability, and trust.</p>
+          </div>
+        </div>
+
+        <div class="bc-col">
+          <i class="fas fa-cube bc-icon"></i>
+          <div class="bc-meta">
+            <label>BLOCK ID</label>
+            <span class="bc-code">#BOBO-7B43F9</span>
+            <a href="#" class="bc-link">View on Blockchain <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.65rem;"></i></a>
+          </div>
+        </div>
+
+        <div class="bc-col">
+          <i class="fas fa-calendar-alt bc-icon"></i>
+          <div class="bc-meta">
+            <label>DATE VERIFIED</label>
+            <p style="color: #ffffff; font-weight: 700; margin-bottom: 2px;">May 20, 2024</p>
+            <p style="font-size: 0.7rem; color: #a1a1aa;">11:42 AM EST</p>
+          </div>
+        </div>
+
+        <div class="bc-col">
+          <i class="fas fa-circle-check bc-icon" style="color: var(--green);"></i>
+          <div class="bc-meta">
+            <label>STATUS</label>
+            <p style="color: #ffffff; font-weight: 700; margin-bottom: 2px;">Verified</p>
+            <p style="font-size: 0.7rem; color: #a1a1aa;">Authentic &amp; Trusted</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS & TRUST SCORE COMBINED SECTION -->
+  <section class="trust-stats-section">
+    <div class="container">
+      <div class="trust-stats-main-grid">
+        
+        <!-- Left Side: Stats Grid (4 columns) -->
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+            <div class="stat-number">1.8T+</div>
+            <div class="stat-desc">Black spending power in the U.S.</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-store"></i></div>
+            <div class="stat-number">3M+</div>
+            <div class="stat-desc">Black-owned businesses</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <div class="stat-number">Millions</div>
+            <div class="stat-desc">of jobs and lives impacted</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+            </div>
+            <div class="stat-number stat-generations">Generations</div>
+            <div class="stat-desc">of economic potential unlocked</div>
+          </div>
+        </div>
+
+        <!-- Right Side: Trust Score Area -->
+        <div class="trust-right-block">
+          <div class="trust-top-layout">
+            
+            <!-- Left Sub-col: Intro Text -->
+            <div class="trust-intro-header">
+              <div class="section-subtitle" style="color: var(--pink);">HOW TRUST SCORES™ WORK</div>
+              <h2 class="section-title">A New Standard<br>of <span class="gold-text">Trust.</span></h2>
+              <div class="gradient-bar"></div>
+              <p>Our proprietary Trust Score™ evaluates businesses and products across key criteria to ensure authenticity, quality, and community impact.</p>
+              <a href="#" class="btn btn-gold-outline">LEARN MORE &rarr;</a>
+            </div>
+
+            <!-- Middle Sub-col: Score Gauge -->
+            <div class="score-gauge-wrapper">
+              <div class="gauge-circle">
+                <div class="gauge-score">94</div>
+                <div class="gauge-tag">EXCELLENT</div>
+                <!-- Hanging Gold Ribbon Badge -->
+                <div class="ribbon-badge">
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Sub-col: Breakdown Stack -->
+            <div class="trust-breakdown-stack">
+              <div class="breakdown-item">
+                <div class="breakdown-left">
+                  <div class="breakdown-left-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></div>
+                  <div class="breakdown-label">Ownership Verified</div>
+                </div>
+                <div class="breakdown-value">98/100</div>
+              </div>
+
+              <div class="breakdown-item">
+                <div class="breakdown-left">
+                  <div class="breakdown-left-icon"><i class="fas fa-box"></i></div>
+                  <div class="breakdown-label">Supply Chain Verified</div>
+                </div>
+                <div class="breakdown-value">93/100</div>
+              </div>
+
+              <div class="breakdown-item">
+                <div class="breakdown-left">
+                  <div class="breakdown-left-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+                  <div class="breakdown-label">Product Origin Verified</div>
+                </div>
+                <div class="breakdown-value">94/100</div>
+              </div>
+
+              <div class="breakdown-item">
+                <div class="breakdown-left">
+                  <div class="breakdown-left-icon"><i class="fas fa-users"></i></div>
+                  <div class="breakdown-label">Community Rating</div>
+                </div>
+                <div class="breakdown-value" style="color: var(--gold); font-size: 0.72rem;">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i> <span style="color: var(--green); font-weight: 800; margin-left: 4px;">4.8/5</span>
+                </div>
+              </div>
+
+              <div class="breakdown-item">
+                <div class="breakdown-left">
+                  <div class="breakdown-left-icon"><i class="fas fa-circle-check"></i></div>
+                  <div class="breakdown-label">Certification Status</div>
+                </div>
+                <div class="breakdown-value">Certified</div>
+              </div>
+
+              <div class="breakdown-item">
+                <div class="breakdown-left">
+                  <div class="breakdown-left-icon"><i class="fas fa-shopping-cart"></i></div>
+                  <div class="breakdown-label">Retail Ready</div>
+                </div>
+                <div class="breakdown-value">Yes</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- TRUST ENGINE FOOTER BAR (4 Columns) -->
+          <div class="trust-engine-bar">
+            <div class="te-col">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="te-icon"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              <div class="te-meta">
+                <label>POWERED BY BOBO TRUST ENGINE™</label>
+                <p>Each score is calculated using verified data recorded on the blockchain for maximum transparency and trust.</p>
+              </div>
+            </div>
+
+            <div class="te-col">
+              <i class="fas fa-cube te-icon"></i>
+              <div class="te-meta">
+                <label>VERIFIED ON BLOCKCHAIN</label>
+                <p>Every score is secured on-chain for transparency and integrity.</p>
+              </div>
+            </div>
+
+            <div class="te-col">
+              <i class="fas fa-lock te-icon"></i>
+              <div class="te-meta">
+                <label>TAMPER-PROOF DATA</label>
+                <p>Immutable records ensure trust you can count on.</p>
+              </div>
+            </div>
+
+            <div class="te-col">
+              <i class="fas fa-users te-icon"></i>
+              <div class="te-meta">
+                <label>BUILT FOR COMMUNITY</label>
+                <p>Supporting Black businesses. Strengthening our economy.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER SECTION -->
+  <section class="founder-section">
+    <div class="container">
+      <div class="founder-card-wrapper">
+        
+        <!-- Left: Jetty Image & Watermark Seal -->
+        <div class="founder-portrait">
+          <img src="./logo.png" alt="BOBO Seal Watermark" class="founder-seal-bg">
+          <img src="./footer_lady.png" alt="Jetty - Founder & CEO" class="jetty-img">
+        </div>
+
+        <!-- Middle: Bio, Quote & Signature -->
+        <div class="founder-info">
+          <div class="section-subtitle" style="color: var(--pink); font-size: 0.76rem; letter-spacing: 1.5px; font-weight: 800;">MEET JETTY</div>
+          <h3>A Visionary Building<br><span style="color: var(--gold);">Generational Wealth.</span></h3>
+          
+          <p class="founder-desc">Jetty founded BOBO Collective to create a world where Black businesses are seen, supported, and trusted. Through technology, transparency, and truth, she's building the infrastructure for a new economic era.</p>
+          
+          <div class="founder-quote-box">
+            <span class="quote-mark">&ldquo;</span>
+            <div class="quote-text">
+              We're not just supporting Black businesses.<br>We're building a legacy of trust.&rdquo;
+            </div>
+          </div>
+
+          <div class="founder-signature">
+            <div class="sig-name">Jetty</div>
+            <div class="sig-title">Founder &amp; CEO</div>
+          </div>
+
+          <a href="#" class="btn btn-gold-outline">HER STORY &rarr;</a>
+        </div>
+
+        <!-- Right: Mission, Vision, Impact Side Cards -->
+        <div class="founder-side-cards">
+          
+          <div class="side-pill-card-wrapper">
+            <div class="side-pill-card">
+              <div class="side-card-icon icon-gold">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <div class="side-card-text gold-text-title">
+                <h5>Mission</h5>
+                <p>To empower Black businesses and communities through trust, technology, and economic opportunity.</p>
+              </div>
+            </div>
+            <div class="side-card-divider-gold"></div>
+          </div>
+
+          <div class="side-pill-card-wrapper">
+            <div class="side-pill-card">
+              <div class="side-card-icon icon-pink">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <div class="side-card-text pink-text-title">
+                <h5>Vision</h5>
+                <p>A world where every Black-owned business is verified, valued, and positioned to thrive.</p>
+              </div>
+            </div>
+            <div class="side-card-divider-pink"></div>
+          </div>
+
+          <div class="side-pill-card-wrapper">
+            <div class="side-pill-card">
+              <div class="side-card-icon icon-cyan">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <div class="side-card-text cyan-text-title">
+                <h5>Impact</h5>
+                <p>Stronger businesses. Stronger communities. Stronger future for generations to come.</p>
+              </div>
+            </div>
+            <div class="side-card-divider-cyan"></div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col-brand">
+          <div class="brand-logo">
+            <img src="./logo.png" alt="BOBO Logo" class="logo-badge-img" style="width: 48px; height: 48px;">
+            <div class="logo-text-group">
+              <div class="logo-title" style="font-size: 1.35rem;">BOBO</div>
+              <div class="logo-collective" style="font-size: 0.6rem; letter-spacing: 3.5px;">COLLECTIVE</div>
+              <div class="logo-tagline" style="font-size: 0.55rem;">
+                <span class="logo-tagline-dash"></span>
+                A Different Kind of Table
+                <span class="logo-tagline-dash"></span>
+              </div>
+            </div>
+          </div>
+
+          <p>Empowering Black businesses and communities through trust, technology, and economic opportunity.</p>
+
+          <div class="footer-socials">
+            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" title="X/Twitter">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display: block;">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>COMPANY</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Mission</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>SOLUTIONS</h5>
+          <ul>
+            <li><a href="#">For Businesses</a></li>
+            <li><a href="#">For Retailers</a></li>
+            <li><a href="#">For Suppliers</a></li>
+            <li><a href="#">For Consumers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>RESOURCES</h5>
+          <ul>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Support</a></li>
+            <li><a href="#">Events</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>LEGAL</h5>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col newsletter-box">
+          <h5>STAY CONNECTED</h5>
+          <p>Get updates on BOBO news and product launches.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault();">
+            <input type="email" placeholder="Enter your email">
+            <button type="submit">&rarr;</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2024 BOBO Collective. All rights reserved.</div>
+        <div class="footer-bottom-right">
+          <div class="footer-bottom-divider"></div>
+          <div>Built on <span style="color: var(--gold); font-weight: 700;">Blockchain</span>. Driven by <span style="color: var(--gold); font-weight: 700;">Trust</span>.</div>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 6px;">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
